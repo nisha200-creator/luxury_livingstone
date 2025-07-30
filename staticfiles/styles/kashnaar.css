@@ -1,0 +1,812 @@
+
+
+/* -------------------
+ Wrapper CSS
+------------------- */
+
+#wrapper {
+    position: relative;
+     z-index: 10;
+    background-color: #fff;
+    left: 0;
+    top: 0;
+    -webkit-transition: all linear 500ms;
+    transition: all linear 500ms;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.2);
+    margin-top: 70px;
+}
+
+#wrapper.karl-side-menu-open {
+    top: 0;
+    left: 300px;
+    -webkit-transition-duration: 500ms;
+    transition-duration: 500ms;
+}
+
+#wrapper.karl-side-menu-open:after {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    content: '';
+    position: absolute;
+    z-index: 1200;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------
+:: 5.0 Header Area CSS
+------------------------ */
+
+.top_header_area {
+    height: 150px;
+    width: 100%;
+    position: relative;
+    z-index: 1000;
+}
+
+.cart > a {
+    color: #2e2e2e;
+    font-size: 14px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+}
+
+.cart > a > i {
+    font-size: 20px;
+    padding-right: 5px;
+}
+
+.cart_quantity {
+    background-color: #ff084e;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+    height: 20px;
+    line-height: 20px;
+    position: absolute;
+    left: -5px;
+    text-align: center;
+    top: 5px;
+    width: 20px;
+    z-index: 2;
+    -webkit-transition-duration: 500ms;
+    transition-duration: 500ms;
+    font-weight: 600;
+}
+
+.main-menu-area {
+    position: relative;
+    z-index: 500;
+}
+
+.header-right-side-menu > a {
+    width: 60px;
+    display: block;
+    height: 60px;
+    text-align: center;
+    line-height: 60px;
+    font-size: 24px;
+    background-color: #3a3a3a;
+    color: #fff;
+    border-radius: 50%;
+}
+
+.header-right-side-menu > a:focus,
+.header-right-side-menu > a:hover {
+    background-color: #ff084e;
+    color: #fff;
+}
+
+.hero_meta_area .cart:hover .cart_quantity {
+    background-color: #000000;
+    color: #fff;
+}
+
+.hero_meta_area .cart,
+.hero_meta_area .user_thumb {
+    position: relative;
+    z-index: 999;
+    -webkit-transition-duration: 500ms;
+    transition-duration: 500ms;
+}
+
+.cart {
+    position: relative;
+    z-index: 200;
+}
+
+.cart-list {
+    background-color: #f4f6f8;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+    -webkit-transition-duration: 750ms;
+    transition-duration: 750ms;
+    border-radius: 0;
+    display: none;
+    position: absolute;
+    right: -44px;
+    top: 50px;
+    width: 280px;
+    z-index: 120;
+}
+
+.cart-data-open .cart-list {
+    display: block;
+}
+
+.cart-list > li {
+    border-bottom: 1px solid #ebebeb;
+    padding: 20px 15px;
+    position: relative;
+    text-align: left;
+    z-index: 1;
+}
+
+.cart-list li .image {
+    left: 15px;
+    position: absolute;
+    top: 20px;
+    z-index: 9;
+}
+
+.cart-list .image > img {
+    width: 40px;
+    height: 40px;
+}
+
+.cart-item-desc {
+    padding-left: 55px;
+}
+
+.cart-item-desc > h6 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.cart-list li .btn-checkout,
+.cart-list li .btn-cart {
+    background-color: #ff084e;
+    border-radius: 0;
+    color: #fff;
+    font-size: 13px;
+}
+
+.cart-list li .btn-cart {
+    background-color: #3a3a3a;
+}
+
+.cart-item-desc > p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.cart-list li span {
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.main_header_area {
+    height: 150px;
+    padding-top: 30px;
+}
+
+.header-social-area a {
+    display: inline-block;
+    padding: 0 10px;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.help-line a {
+    width: auto;
+    height: 35px;
+    padding: 0 30px;
+    background-color: #ff084e;
+    color: #fff;
+    display: block;
+    line-height: 35px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.help-line a:hover,
+.help-line a:focus {
+    background-color: #3a3a3a;
+}
+
+.navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 15px;
+    padding-left: 15px;
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.main-menu-area .navbar {
+    padding: 0;
+}
+
+.dropdown-menu.show {
+    border: none;
+    box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu .dropdown-item {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:hover {
+    color: #fff;
+    text-decoration: none;
+    background-color: #ff084e;
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------
+:: 7.0 Top Discount CSS
+------------------- */
+
+
+
+.top-discount-area .single-discount-area {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 33.333333%;
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    padding: 40px 15px;
+    background-color: #b8b8b8;
+    text-align: center;
+    -ms-flex-item-align: stretch;
+        align-self: stretch;
+}
+
+.top-discount-area .single-discount-area:nth-child(2) {
+    background-color: #ff084e;
+}
+
+.top-discount-area .single-discount-area:last-child {
+    background-color: #3a3a3a;
+}
+
+.top-discount-area .single-discount-area h5 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.top-discount-area .single-discount-area h6,
+.top-discount-area .single-discount-area a {
+    font-size: 12px;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------------------
+:: 8.0 Welcome Area CSS
+--------------------- */
+
+.single_slide {
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    z-index: 1;
+    height: 100vh; /* ✅ makes sure slide covers full viewport height */
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.welcome_slides .owl-stage-outer,
+.welcome_slides .owl-stage,
+.welcome_slides .owl-item {
+    height: 100vh; /* ✅ keep Owl Carousel consistent in height */
+}
+
+.welcome_slide_text {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-align: center;
+}
+
+.welcome_slide_text > h2 {
+    font-size: 92px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.welcome_slide_text h6 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.btn.karl-btn {
+    background: #fff;
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 12px 30px;
+    border: none;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --------------------------
+:: 10.0 Top Catagory Area CSS
+-------------------------- */
+
+.single_catagory_area {
+    padding: 150px 50px;
+    width: 50%;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+    -webkit-transition-duration: 500ms;
+    transition-duration: 500ms;
+    position: relative;
+    z-index: 1;
+}
+
+.single_catagory_area:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-color: #ff084e;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -8;
+    opacity: 0;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    -webkit-transition-duration: 500ms;
+    transition-duration: 500ms;
+}
+
+.single_catagory_area:hover:after {
+    opacity: 0.7;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=70)";
+}
+
+.single_catagory_area h6 {
+    text-transform: uppercase;
+}
+
+.catagory-content {
+    width: 55%;
+}
+
+
+
+
+
+
+.top_catagory_area {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.single_catagory_area {
+  flex: 0 0 50%;
+  position: relative;
+  background-size: cover;        
+  background-position: center;   
+  background-repeat: no-repeat;
+  min-height: 700px;             
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  z-index: 1;
+}
+
+.catagory-content {
+      top: 172px;
+    left: -197px;
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+.catagory-content h2 {
+  font-size: 91px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: wheat;
+}
+
+.catagory-content h6 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.btn.karl-btn {
+  background: white;
+  color: black;
+  padding: 12px 25px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+
+
+
+
+.single_catagory_area.bg-video {
+    position: relative;
+    overflow: hidden;
+    min-height: 600px; /* Or whatever height you want */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-video-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+
+.catagory-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------
+:: 12.0 Offer Area CSS
+------------------- */
+
+
+.offer_area {
+    position: relative;
+    z-index: 1;
+    background-position: center center;
+    background-size: cover; 
+    background-repeat: no-repeat;
+    min-height: 800px;      
+    display: flex;
+    align-items: flex-end;  
+    padding: 100px 0;       
+}
+
+.offer-content-area {
+    background-color: rgba(58, 58, 58, 0.7);
+    padding: 100px 50px 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.offer-content-area h2 {
+    position: relative;
+    z-index: 1;
+    color: wheat;
+    font-size: 48px;
+    text-transform: uppercase;
+    margin-bottom: 0;
+}
+
+.karl-level {
+    position: absolute;
+    z-index: 2;
+    color: #fff;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    background-color: #ff084e;
+    padding: 3px 10px;
+    top: -30px;
+    left: 10px;
+}
+
+.karl-level:after {
+    position: absolute;
+    z-index: 2;
+    content: "";
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 9px 9px 9px;
+    border-color: transparent transparent #ff084e transparent;
+    bottom: -2px;
+    left: -6px;
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+}
+
+.offer-content-area p {
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.offer-product-price h3 {
+    color: #ff084e;
+}
+
+.offer-product-price h3 span {
+    margin-right: 15px;
+    font-weight: 400;
+    text-decoration: line-through;
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
