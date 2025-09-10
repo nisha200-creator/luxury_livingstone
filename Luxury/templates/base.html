@@ -11,11 +11,11 @@
       {% else %}
         |
       {% endif %}
-      Livingstone Luxury
+      KASHNAAR EXECLUSIVE
     </title>
 
     <meta name="description" content="{% block description %}{% endblock description %}">
-    <meta name="keywords" content="Livingstone Luxury, {% block keywords %}{% endblock keywords %}">
+    <meta name="keywords" content="KASHNAAR EXECLUSIVE, {% block keywords %}{% endblock keywords %}">
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
@@ -139,7 +139,7 @@
 <body >
   <!-- <div id="loader-wrapper">
     <div class="footer_logo">
-      <a href="#">LIVINGSTONE LUXURY</a>
+      <a href="#">KASHNAAR EXECLUSIVE</a>
     </div>
   </div> -->
 
@@ -166,7 +166,7 @@
         <div
           class="header_inner d-flex flex-row align-items-center justify-content-start">
           <div class="logo">
-            <a href="{% url 'index' %} "> LIVINGSTONE LUXURY</a>
+            <a href="{% url 'index' %} "> KASHNAAR EXECLUSIVE</a>
           </div>
           <!-- <div class="logo">
             <a href="#"><img src="images/logo2.png" alt="Wish Logo" /></a>
@@ -176,7 +176,9 @@
               
               <li><a href="{% url 'men' %}">MEN</a></li>
               <li><a href="{% url 'women' %}">WOMEN</a></li>
-              <li><a href="{% url 'kashnaar' %}">KASHNAAR</a></li>
+              <li><a href="{% url 'candle' %}">CANDLE</a></li>
+              <li><a href="{% url 'fragrance_page' %}">FRAGRANCE</a></li>
+              <li><a href="{% url 'chocolate' %}">CHOCOLATE</a></li>
               <li><a href="{% url 'accessories' %}">ACCESSORIES</a></li>
               <li><a href="{% url 'index' %}">HOME</a></li>
               {% comment %} <li><a href="{% url 'contact' %}">CONTACT</a></li> {% endcomment %}
@@ -234,7 +236,7 @@
                     <a href="#" class="forgot-password">Forgot Password?</a>
                     <label class="remember-label">
                       <input type="checkbox" />
-                    Remember me - I want Livingstone Luxury to personalise my shopping experience
+                    Remember me - I want KASHNAAR EXECLUSIVE to personalise my shopping experience
                     </label>
 
                    <button type="submit" class="sign-in-btn">SIGN IN</button>
@@ -264,7 +266,7 @@
         <div class="menu_header">
           <!-- <img  src="{% static 'images/logo2.png' %}"  alt="" /> -->
            <div class="logo" > 
-            <a href="{% url 'index' %} " style="color: black; font-size: 18px;"> LIVINGSTONE LUXURY</a> 
+            <a href="{% url 'index' %} " style="color: black; font-size: 18px;"> KASHNAAR EXECLUSIVE</a> 
           </div>
           <div class="menu_icons">
 
@@ -311,7 +313,7 @@
               <span class="menu_arrow">›</span>
             </li>
             <li>
-              <a href="{% url 'kashnaar' %}">Kashnaar</a>
+              <a href="{% url 'candle' %}">candle</a>
               <span class="menu_arrow">›</span>
             </li>
             <li>
@@ -390,8 +392,16 @@
              <ul>
                <li><a href="#">Belt</a></li>
               <li><a href="{% url 'product_list' category='men' subcategory='wallet' %}">Wallet</a></li>
-              <li><a href="{% url 'product_list' category='men' subcategory='accessory_caps' %}">Caps</a></li>
-              <li><a href="{% url 'product_list' category='accessories' subcategory='accessory_beer_mug' %}">Beer Mug</a></li>
+              <!-- <li><a href="{% url 'product_list' category='men' subcategory='accessory_caps' %}">Caps</a></li>
+              <li><a href="{% url 'product_list' category='accessories' subcategory='accessory_beer_mug' %}">Beer Mug</a></li> -->
+            </ul>
+            <h4>Fragrance</h4>
+             <ul>
+              <li><a href="{% url 'fragrance_page' %}">Perfumes</a></li>
+            </ul>
+            <h4>Chocolates</h4>
+            <ul>
+              <li><a href="{% url 'chocolate' %}">Perfumes</a></li>
             </ul>
 
             
@@ -404,14 +414,14 @@
           <div class="footer-column newsletter">
 
             <div class="footer-column">
-               <h4>Kashnaar</h4>
+               <h4>Candle</h4>
               <ul>
-                 <li><a href="{% url 'kashnaar' %}">Candles</a></li>
+                 <li><a href="{% url 'candle' %}">Kashnaar</a></li>
               </ul>
              </div>
             {% comment %} <h3>
                 SIGN UP TO RECEIVE THE LATEST NEWS, SPECIAL OFFERS AND/OR
-                EXCLUSIVE EVENTS RELATING TO LIVINGSTONE LUXURY PRODUCTS AND SERVICES,
+                EXCLUSIVE EVENTS RELATING TO KASHNAAR EXECLUSIVE PRODUCTS AND SERVICES,
                 BY E-MAIL OR TARGETED SOCIAL MEDIA ADS. BY SIGNING UP, YOU
                 CONSENT TO THE USE OF TRACKING TECHNOLOGIES FOR PERSONALISATION
                 AND ANALYTICS.
@@ -429,14 +439,14 @@
         </div>
 
         <div class="footer-bottom">
-          <div class="footer_logo"><a href="#">LIVINGSTONE LUXURY</a></div>
+          <div class="footer_logo"><a href="#">KASHNAAR EXECLUSIVE</a></div>
           <div class="social-icons">
             {% comment %} <a href="#"><i class="fab fa-pinterest"></i></a> {% endcomment %}
             <a href="#"><i class="fab fa-linkedin"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
             {% comment %} <a href="#"><i class="fab fa-twitter"></i></a> {% endcomment %}
            </div>
-          <p>© COPYRIGHT 2025 LIVINGSTONE LUXURY MEDIA LLC</p>
+          <p>© COPYRIGHT 2025 KASHNAAR EXECLUSIVE MEDIA LLC</p>
         </div >
         
     </footer>

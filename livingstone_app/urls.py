@@ -11,6 +11,12 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('men/', views.men, name='men'),
     path('women/', views.women, name='women'),
+
+    path('fragrance/', views.fragrance_page, name='fragrance_page'),
+    path('chocolate/', views.chocolate, name="chocolate"),
+
+
+
     path('product/', views.product, name='product'),
     path('productdetails/', views.productdetails, name='productdetails'),
     path('addtocart/', views.addtocart, name='addtocart'),
@@ -31,7 +37,15 @@ urlpatterns = [
     path('dashboard/profile/', views.load_profile_section, name='load_profile_section'),
     path('track-order/', views.track_order, name='track_order'),
     path('profile/', views.profile_settings_view, name='profile_settings'),
-    path('kashnaar/', views.kashnaar_view, name='kashnaar'),
+    path('candle/', views.candle_view, name='candle'),
+   
+
+
+
+
+
+
+
     path('accessories/', views.accessories, name='accessories'),
     path('checkout-final/', views.checkout_final, name='checkout_final'),
     path('search/', views.search_products, name='search'),
@@ -47,9 +61,12 @@ urlpatterns = [
     path('addresses/edit/<int:pk>/', views.edit_address_view, name='edit_address'),
     path('addresses/delete/<int:pk>/', views.delete_address_view, name='delete_address'),
 
+    path('my-orders/section/', views.load_order_history_section, name='load_order_history_section'),
 
-
- 
+    path('minuscart/', views.minus_cart, name='minuscart'),
+    path('pluscart/', views.plus_cart, name='pluscart'),
+    path('remove_cart/', views.remove_cart, name='remove_cart'),
+    path('clear_cart/', views.clear_cart, name='clear_cart'),
 
 
 
@@ -58,7 +75,7 @@ urlpatterns = [
     path('products/<str:category>/<str:subcategory>/', views.product_list, name='product_list'),
     path('product/<int:product_id>/', views.product_details, name='productdetails'),
     path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
-    path('cart/', views.cart, name='cart'),
+    path('cart/', views.show_cart, name='cart'),
     path('billing-address/', views.billing_address, name='billing_address'),
     path('checkout/', views.checkout, name='checkout'),
     path('paymentdone/', views.payment_done, name='paymentdone'),

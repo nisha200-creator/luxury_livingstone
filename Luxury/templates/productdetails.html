@@ -123,6 +123,21 @@
 }
 
 
+
+.menu {
+  
+    z-index: 100;
+}
+
+
+@supports ((position:-webkit-sticky) or (position:sticky)) {
+    .sticky-top {
+      
+         z-index: 0!important;;
+    }
+
+  }
+
 </style>
 {% endblock page_css %}
 
@@ -334,22 +349,19 @@
     <span>Item Added to Bag</span>
     <button class="close-btn" onclick="closeBag()">×</button>
   </div>
+
   <div class="bag-body">
     <img id="bagImage" src="{% static 'images/img1.jpeg' %}" alt="Product Image" />
-
     <div class="bag-details">
       <p class="brand">Polo Ralph Lauren</p>
       <h5 id="bagTitle">Product Title</h5>
       <p><strong>Color:</strong> <span id="bagColor">Refined Navy</span></p>
-      <!-- <p><strong>Size:</strong> <span id="bagSize">M</span></p> -->
       <p class="price" id="bagPrice">₹ 0.00</p>
-      <!-- <p><strong>Quantity:</strong> <span id="bagQuantity">1</span></p> -->
     </div>
   </div>
+
   <div class="bag-footer">
     <button onclick="saveThenGoToCheckout()" class="checkout-btn" id="checkoutButton">Checkout (0)</button>
-
-
     <button class="continue-btn" onclick="closeBag()">Continue Shopping</button>
 </div>
 </div>

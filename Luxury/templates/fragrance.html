@@ -1,0 +1,386 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% endblock title %}
+
+{% block description %}{% endblock description %}
+
+
+{% block keywords %}{% endblock keywords %}
+
+
+
+
+{% block page_css %}
+  <link rel="stylesheet" href="{% static 'styles/bootstrap4/bootstrap.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/owl.carousel.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/owl.theme.default.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/animate.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/colorbox/colorbox.css' %}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'styles/main_styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'styles/responsive.css' %}" />
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  
+
+    <style>
+.swiper {
+  width: 100%;
+  height: 100vh; /* full screen height, or use 600px if you want fixed */
+  position: relative;
+}
+
+.swiper-slide {
+  width: 100%;
+  height: 100%;   /* every slide fills swiper container */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  overflow: hidden;
+}
+
+.swiper-slide img,
+.swiper-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ensures content fills same aspect */
+}
+
+  /* overlay text */
+  .slide-content {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: rgb(234 210 162);
+    z-index: 10;
+  }
+
+  .slide-content h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .slide-content a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #fff;
+    border-bottom: 1px solid #fff;
+    text-decoration: none;
+  }
+
+
+
+  .fragrance-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.fragrance-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.fragrance-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.fragrance-item:hover img {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+  z-index: 2;
+}
+
+.overlay h2 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.overlay span {
+  font-size: 0.9rem;
+  border-bottom: 1px solid #fff;
+  cursor: pointer;
+}
+
+
+
+.video-banner {
+  position: relative;
+  width: 100%;
+  height: 600px; /* set custom height here */
+  overflow: hidden;
+}
+
+.video-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.video-button {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.video-button:hover {
+  background: black;
+  color: white;
+}
+
+
+
+
+
+/* banner photo change for mobile */
+
+  .desktop-img, .desktop-video {
+  display: block;
+}
+
+.mobile-img, .mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-img, .desktop-video {
+    display: none;
+  }
+  .mobile-img, .mobile-video {
+    display: block;
+  }
+}
+
+
+
+/* discover video for .mobile-img */
+/* Hide mobile video by default */
+.mobile-video {
+  display: none;
+}
+
+/* Show mobile video, hide desktop on small screens */
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+  .mobile-video {
+    display: block;
+  }
+}
+
+
+
+
+
+
+
+  </style>
+  
+
+
+  
+
+{% endblock page_css %}
+{% block content %}
+<div class="swiper">
+  <div class="swiper-wrapper">
+
+    <!-- Image Slide -->
+    <div class="swiper-slide">
+      <!-- Desktop Image -->
+      <img src="{% static 'images/fragrance.jpg' %}" alt="Fragrance Banner" class="desktop-img">
+      <!-- Mobile Image -->
+      <img src="{% static 'images/perfume1.jpg' %}" alt="Fragrance Banner Mobile" class="mobile-img">
+
+      <div class="slide-content">
+        <h2>MILLION GOLD ELIXIR</h2>
+        <!-- <a href="{% url 'product_list' category='women' subcategory='fragrance' %}">SHOP NOW</a> -->
+      </div>
+    </div>
+
+    <!-- Video Slide -->
+    <div class="swiper-slide">
+      <!-- Desktop Video -->
+      <video autoplay muted loop playsinline class="desktop-video">
+        <source src="{% static 'videos/fragrance.mp4' %}" type="video/mp4">
+      </video>
+      <!-- Mobile Video -->
+      <img src="{% static 'images/perfume2.jpg' %}" alt="Fragrance Banner Mobile" class="mobile-img">
+      <div class="slide-content">
+        <h2>LUXURY SPRING COLLECTION</h2>
+        <!-- <a href="{% url 'product_list' category='men' subcategory='fragrance' %}">SHOP NOW</a> -->
+      </div>
+    </div>
+
+
+
+    <div class="swiper-slide">
+      <!-- Desktop Image -->
+      <img src="{% static 'images/perfume1.jpg' %}" alt="Fragrance Banner" class="desktop-img">
+      <!-- Mobile Image -->
+      <img src="{% static 'images/perfume5.jpg' %}" alt="Fragrance Banner Mobile" class="mobile-img">
+
+      <div class="slide-content">
+        <h2>MILLION GOLD ELIXIR</h2>
+        <!-- <a href="{% url 'product_list' category='women' subcategory='fragrance' %}">SHOP NOW</a> -->
+      </div>
+    </div>
+
+
+
+
+    <div class="swiper-slide">
+      <!-- Desktop Image -->
+      <img src="{% static 'images/perfume4.jpg' %}" alt="Fragrance Banner" class="desktop-img">
+      <!-- Mobile Image -->
+      <img src="{% static 'images/perfume1.jpg' %}" alt="Fragrance Banner Mobile" class="mobile-img">
+
+      <div class="slide-content">
+        <h2>MILLION GOLD ELIXIR</h2>
+        <a href="{% url 'product_list' category='women' subcategory='fragrance' %}">SHOP NOW</a>
+      </div>
+    </div>
+
+
+    <div class="swiper-slide">
+      <!-- Desktop Image -->
+      <img src="{% static 'images/perfume5.jpg' %}" alt="Fragrance Banner" class="desktop-img">
+      <!-- Mobile Image -->
+      <img src="{% static 'images/perfume3.jpg' %}" alt="Fragrance Banner Mobile" class="mobile-img">
+
+      <div class="slide-content">
+        <h2>MILLION GOLD ELIXIR</h2>
+        <a href="{% url 'product_list' category='women' subcategory='fragrance' %}">SHOP NOW</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+<div class="fragrance-section">
+  <div class="fragrance-item">
+    <a href="{% url 'product_list' category='men' subcategory='fragrance' %}">
+      <img src="{% static 'images/mensperfume1.jpg' %}" alt="Men's Fragrance">
+      <div class="overlay">
+        <h2>MEN'S FRAGRANCE</h2>
+        <span>DISCOVER MORE</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="fragrance-item">
+    <a href="{% url 'product_list' category='women' subcategory='fragrance' %}">
+      <img src="{% static 'images/womenperfume1.jpg' %}" alt="Women's Fragrance">
+      <div class="overlay">
+        <h2>WOMEN'S FRAGRANCE</h2>
+        <span>DISCOVER MORE</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+
+
+<div class="video-banner">
+  <video autoplay muted loop playsinline class="video-background">
+    <source src="{% static 'videos/womenfragrancebanner.mp4' %}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay muted loop playsinline class="video-background mobile-video">
+    <source src="{% static 'videos/perfumeall.mp4' %}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="video-overlay">
+    <a href="{% url 'product_list' category='men' subcategory='fragrance' %}" class="video-button">
+      DISCOVER THE COLLECTION
+    </a>
+  </div>
+</div>
+
+
+
+
+
+
+
+ {% endblock content %}
+
+
+
+
+ {% block page_js %}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  
+    var swiper = new Swiper(".swiper", {
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+
+
+
+ </script>
+
+   <script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
+  <script src="{% static 'styles/bootstrap4/popper.js' %}"></script>
+  <script src="{% static 'styles/bootstrap4/bootstrap.min.js' %}"></script>
+  <script src="{% static 'plugins/OwlCarousel2-2.2.1/owl.carousel.js' %}"></script>
+  <script src="{% static 'plugins/easing/easing.js' %}"></script>
+  <script src="{% static 'plugins/parallax-js-master/parallax.min.js' %}"></script>
+  <script src="{% static 'plugins/colorbox/jquery.colorbox-min.js' %}"></script>
+  <script src="{% static 'js/custom.js' %}"></script>
+
+ 
+</body>
+  {% endblock page_js %}
+</html>

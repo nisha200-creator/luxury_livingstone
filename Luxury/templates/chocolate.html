@@ -1,0 +1,969 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% endblock title %}
+
+{% block description %}{% endblock description %}
+
+
+{% block keywords %}{% endblock keywords %}
+
+
+
+
+{% block page_css %}
+  <link rel="stylesheet" href="{% static 'styles/bootstrap4/bootstrap.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/owl.carousel.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/owl.theme.default.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/OwlCarousel2-2.2.1/animate.css' %}" />
+  <link rel="stylesheet" href="{% static 'plugins/colorbox/colorbox.css' %}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'styles/main_styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'styles/responsive.css' %}" />
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  
+  
+  <style>
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+      
+    }
+
+    /* Page Wrapper instead of body */
+    .page-wrapper {
+      
+      background-color: #0c0c0c;
+      color: #e4e4e4;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5rem 0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      max-width: 1300px;
+      width: 90%;
+    }
+
+    /* Left Text */
+    .text {
+      animation: bounceUp 1.5s ease forwards;
+    }
+
+    .text h3 {
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: 	#DAA520;
+    }
+
+    .text h1 {
+      font-size: 6rem;
+      line-height: 1.1;
+      color: #ddd;
+    }
+
+    /* Middle Image */
+    .middle img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      animation: bounceUp 2s ease forwards;
+    }
+
+    /* Right Side */
+    .right {
+      animation: bounceUp 2.5s ease forwards;
+    }
+
+    .right img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      margin-bottom: 1rem;
+    }
+
+    .desc {
+      font-size: 1rem;
+      color: #ccc;
+      margin-bottom: 1rem;
+      border-top: 1px solid #333;
+      padding-top: 1rem;
+    }
+
+    .social {
+      letter-spacing: 1rem;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Bounce Up Animation */
+    @keyframes bounceUp {
+      0% {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-15px);
+      }
+      80% {
+        transform: translateY(5px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+    /* Large tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .text h1 {
+    font-size: 4rem;
+  }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .text h1 {
+    font-size: 3rem;
+  }
+
+  .text h3 {
+    font-size: 1rem;
+  }
+
+  .desc {
+    font-size: 0.9rem;
+  }
+
+  .social {
+    letter-spacing: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 2rem 1rem;
+  }
+
+  .text h1 {
+    font-size: 2rem;
+  }
+
+  .text h3 {
+    font-size: 0.9rem;
+  }
+
+  .desc {
+    font-size: 0.85rem;
+  }
+
+  .social {
+    font-size: 0.75rem;
+    letter-spacing: 0.3rem;
+  }
+}
+
+
+
+
+
+
+
+
+    .scroll-down {
+  position: absolute;
+  bottom: 40px;
+  left: 100px; /* adjust position as needed */
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.scroll-down svg {
+  width: 100px;
+  height: 100px;
+  animation: rotate 10s linear infinite;
+}
+
+.scroll-down .arrow {
+  position: absolute;
+  font-size: 1.5rem;
+  color: #00c896;
+  transform: translate( 0, -40%);
+}
+
+/* Rotate the circular text */
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Bounce arrow */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.arrow {
+  background: transparent !important;
+}
+/* Tablets */
+@media (max-width: 768px) {
+  .scroll-down {
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+  }
+
+  .scroll-down .arrow {
+    font-size: 1.2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .scroll-down {
+        width: 90px;
+        height: 90px;
+        bottom: 20px;
+        top: 345px;
+        left: 90px;
+  }
+
+  .scroll-down .arrow {
+    font-size: 1rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+.story {
+  background-color: #0c0c0c;
+  color: #e4e4e4;
+
+}
+.story {
+  background-color: #0c0c0c;
+  color: #e4e4e4;
+}
+
+.story-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15rem;
+  max-width: 1500px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 5rem 0;
+  align-items: start;
+
+
+}
+
+.story-left {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  height: max-content;
+}
+.story-left h2 {
+  font-size: 6rem;
+  margin-bottom: 2rem;
+  color: 	#DAA520;
+}
+
+.story-left h2 span {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-right: 0.5rem;
+}
+
+.story-image img {
+  width: 100%;
+  display: block;
+}
+
+.story-content {
+  max-height: 100vh;
+  overflow-y: auto;
+  padding-right: 1rem;
+
+  
+  scrollbar-width: none;     
+  -ms-overflow-style: none;  
+}
+
+.story-content::-webkit-scrollbar {
+  display: none;  
+}
+.story-content p {
+  margin-bottom: 1.5rem;
+  color: #e4e4e4;
+  line-height: 1.7;
+}
+
+
+
+.story-image {
+  position: relative;
+}
+
+.story-image .slide {
+  display: none;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.story-image .slide.active {
+  display: block;
+  height: 665px;
+}
+
+.story-image video,
+.story-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+
+/* Large tablets (≤1024px) */
+@media (max-width: 1024px) {
+  .story-section {
+    gap: 4rem;
+  }
+
+  .story-left h2 {
+    font-size: 4rem;
+  }
+
+  .story-left h2 span {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets (≤768px) */
+@media (max-width: 768px) {
+  .story-section {
+    grid-template-columns: 1fr; /* single column */
+    gap: 3rem;
+  }
+
+  .story-left {
+    position: relative; /* disable sticky on small screens */
+    top: auto;
+    text-align: center;
+  }
+
+  .story-left h2 {
+    font-size: 3rem;
+  }
+
+  .story-left h2 span {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .story-content {
+    max-height: none; /* allow full scroll */
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+@media (max-width: 480px) {
+  /* Stack and center everything */
+  .story-section {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  /* Disable sticky and any manual offsets */
+  .story-left {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+    max-width: 95%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .story-left h2 {
+    font-size: 1.9rem;
+    line-height: 1.05;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .story-left h2 span {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Content column: remove inner scrollbar & offsets */
+  .story-content {
+    width: 100%;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0;
+    max-height: none !important;
+    overflow: visible !important;
+    -webkit-overflow-scrolling: touch;
+    left: auto !important;   /* override any bad left values */
+  }
+
+  .story-content h2 { font-size: 1.15rem; text-align: center; }
+  .story-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: .6rem 0;
+    text-align: center;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Media container */
+  .story-image {
+    width: 100%;
+    max-width: 95%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  /* Let images/videos scale naturally and never exceed the viewport */
+
+  .story-image img,
+  .story-image video {
+    display: block;
+    width: 90%;         /* 👈 reduce from 100% to 90% */
+    max-width: 320px;   /* 👈 cap size so it doesn’t dominate small screens */
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 0 auto;
+  }
+
+
+  .story-image .slide.active {
+    height: auto !important;
+    max-height: 50vh !important; /* keeps media from being too tall */
+  }
+
+}
+
+
+/* category section */
+
+.category {
+   background-color: #0c0c0c;
+  color: #e4e4e4;
+}
+
+.menu-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 15rem;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 4rem 0;
+  color: #e4e4e4;
+  left: 71px;
+}
+
+.menu-left h2 {
+  font-size: 6rem;
+  margin-bottom: 2rem;
+  color: 	#DAA520;
+}
+
+.menu-left h2 span {
+  font-size: 1.2rem;
+  color: #aaa;
+}
+
+.menu-tabs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-tabs li {
+  padding: 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #333;
+}
+
+.menu-tabs li.active {
+  background: 	#DAA520;
+  color: #fff;
+}
+.menu-right {
+  width: 650px;
+
+}
+
+.menu-left {
+  width: 560px;
+
+}
+.menu-right .menu-content {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.menu-right .menu-content.active {
+  display: block;
+}
+
+.menu-right .item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between image and text */
+  margin-bottom: 10px;
+}
+
+.item-img {
+  width: 300px;   /* adjust size */
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px; /* optional rounded look */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* subtle shadow */
+}
+
+
+/* gallery */
+
+/* Gallery Section */
+.gallery-section {
+  background: #000;
+  padding: 50px 0;
+  width: 100vw;
+  margin: 0;
+}
+
+/* Title */
+.gallery-title {
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 30px;
+  font-family: 'Georgia', serif;
+  text-align: left;
+  padding-left: 40px;
+}
+
+/* Grid Layout */
+
+.gallery {
+  background: #0c0c0c;
+  height: 900px;
+
+}
+
+.gallery-section {
+  background: #0c0c0c;
+  padding: 4rem 0;
+  max-width: 1300px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* Header */
+.gallery-header h2 {
+  font-size: 6rem;
+  color: 	#DAA520;
+  
+  margin-bottom: 2rem;
+}
+
+.gallery-header h2 span {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-right: 0.5rem;
+}
+
+/* Grid Layout */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 per row */
+  gap: 0; /* no gap */
+}
+
+.gallery-item {
+  aspect-ratio: 1 / 1; /* square */
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Hover Effect */
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+  </style>
+
+  
+{% endblock page_css %}
+{% block content %}
+
+<body>
+  <div class="page-wrapper">
+    <div class="container">
+      <!-- Left Text -->
+      <div class="text">
+        <h3>Welcome to</h3>
+        <h1>Kashnaar<br>Execlusive</h1>
+      </div>
+
+      <!-- Middle Image -->
+      <div class="middle">
+        <!-- <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Coffee Cup"> -->
+        <img src="{% static 'images/chocolate_cover2.png' %}" alt="chocolate Banner" class="desktop-img">
+        
+      </div>
+
+      <!-- Right Side -->
+      <div class="right">
+        <!-- <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Coffee and Pastry"> -->
+        <img src="{% static 'images/chocolate_cover.jpg' %}" alt="chocolate Banner" class="desktop-img">
+        <p class="desc">
+          Life is like a box of chocolates, you never know what you're gonna get.
+        </p>
+        <div class="social">KA SH NA A R</div>
+      </div>
+
+      <div id="scroll-down" class="scroll-down" role="button" aria-label="Scroll to Our Story" tabindex="0">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <path id="circlePath" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" />
+          </defs>
+          <text font-size="10" fill="#777">
+            <textPath href="#circlePath">
+              KASHNAAR EXECLUSIVE • KASHNAAR EXECLUSIVE • KASHNAAR EXECLUSIVE •
+            </textPath>
+         </text>
+        </svg>
+        <div class="arrow">↓</div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- Our Story Section -->
+<div class="story" id="next-section">
+  <div class="story-section">
+     <!-- Left Column: Heading + Image/Video -->
+    <div class="story-left">
+      <h2><span>01.</span> Our Story</h2>
+      <div class="story-image">
+        <!-- Image -->
+        <img src="{% static 'images/chocolate_cover2.png' %}" alt="chocolate Banner" class="slide active">
+        <video class="slide" muted playsinline>
+          <source src="{% static 'videos/chocoVid.mp4' %}" type="video/mp4">
+        </video>
+        <img src="{% static 'images/chocolate_cover.jpg' %}" alt="Cocoa Story" class="slide">
+        <video class="slide" muted playsinline>
+          <source src="{% static 'videos/choco1.mp4' %}" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="story-content">
+
+      <h2 >“Livingstone Chocolate by Kashnaar Execlusive is where luxury meets purity — crafted with cocoa, dates, saffron, and almonds to redefine indulgence in every bite.”</h2>
+      <br>
+       <p style="margin-top: 20px;">At Kashnaar Execlusive, we believe that chocolate is not just a sweet indulgence — it is an emotion, a memory, and a timeless bond that connects people across cultures and generations. With this vision, we proudly introduce Livingstone Chocolate, our newest brand that redefines luxury and craftsmanship in the world of fine chocolate. </p>
+        <p> Born out of passion and perfection, Livingstone Chocolate is carefully crafted with the world’s finest cocoa beans, blended to achieve a silky-smooth texture and a deep, satisfying richness. What makes our chocolate truly unique is the infusion of natural, wholesome ingredients that bring depth, balance, and sophistication to every bite. The natural sweetness of dates replaces refined sugar, giving a healthier and earthy sweetness. The royal touch of saffron infuses an exotic aroma and golden elegance, transforming chocolate into an experience of luxury. The crunch of premium almonds adds richness and texture, while the bold essence of pure cocoa reminds you of the authentic soul of chocolate-making.</p>
+       <p>
+        Every piece of Livingstone Chocolate tells a story — a story of purity, innovation, and heritage. It is where tradition meets modern wellness, where indulgence aligns with health, and where each bite becomes a journey of flavors, textures, and emotions.</p>
+        <p> For us, chocolate is not only about taste but also about creating moments of joy, comfort, and celebration. Whether it is the warmth of saffron, the richness of almonds, the sweetness of dates, or the timeless charm of cocoa, Livingstone Chocolate is designed to awaken the senses and leave behind a lasting memory. With this brand, Kashnaar Execlusive is stepping into a new era of luxury confections, where authenticity and artistry blend seamlessly to bring you chocolate that is as special as the moments you cherish.
+       </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- categorys -->
+<div class="category">
+  <div class="menu-section">
+     <!-- Left Column -->
+    <div class="menu-left">
+      <h2><span>02.</span> Flavours</h2>
+      <ul class="menu-tabs">
+         <li class="active" data-target="Cacao Noir">01. Signature Cacao Noir</li>
+         <li data-target="Amaré">02. Amaré</li>
+        <li data-target="Daterra">03. Daterra</li>
+        <li data-target="Zafrán Aurum">04. Zafrán Aurum</li>
+      </ul>
+    </div>
+
+    <!-- Right Column -->
+    <div class="menu-right">
+   <!-- Tab: COCOA -->
+       <div class="menu-content active" id="Cacao Noir">
+          <h3>Cacao Noir</h3>
+          <div class="item">
+         
+             <img src="{% static 'images/chocolatewelcome.jpg' %}" alt="Cacao Noir" class="item-img">
+             <b>Dark + indulgent = Cacao Noir</b>
+          </div>
+       </div>
+  
+
+   <!-- Tab: ALMOND -->
+       <div class="menu-content" id="Amaré">
+          <h3>Amaré</h3>
+          <div class="item">
+         <!-- <img src="images/almond.jpg" alt="Amaré" class="item-img"> -->
+             <img src="{% static 'images/almontchocolate.png' %}" alt="Amaré" class="item-img">
+             <b>Amaretto + Love = Amaré</b>
+          </div>
+       </div>
+
+   <!-- Tab: DATES -->
+       <div class="menu-content" id="Daterra">
+          <h3>Daterra</h3>
+          <div class="item">
+         
+             <img src="{% static 'images/Chocolate-Dates.jpg' %}" alt="Daterra" class="item-img">
+             <b>Dates + Terra = Earth’s gift</b>
+          </div>
+       </div>
+
+   <!-- Tab: SAFFRON -->
+       <div class="menu-content" id="Zafrán Aurum">
+          <h3>Zafrán Aurum</h3>
+          <div class="item">
+         
+             <img src="{% static 'images/saffronchocolate.jpg' %}" alt="Zafrán Aurum" class="item-img">
+             <b>Saffron + Gold = Zafrán Aurum</b>
+          </div>
+       </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="gallery">
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <h2><span>03.</span> Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="{% static 'images/chocolatewelcome.jpg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolate_cover.jpg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolate_cover2.png' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/Chocolate-Dates.jpg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolate4.jpeg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolate5.jpeg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolate6.jpeg' %}" alt="Gallery Image"></div>
+      <div class="gallery-item"><img src="{% static 'images/chocolatewelcome.jpg' %}" alt="Gallery Image"></div>
+    </div>
+  </section>
+</div>
+
+
+
+  
+
+</body>
+
+
+
+
+
+
+
+
+
+  
+ {% endblock content %}
+
+
+
+
+ {% block page_js %}
+
+  <!-- GSAP + ScrollTrigger (unchanged animations) -->
+<script>
+
+  document.querySelectorAll(".menu-tabs li").forEach(tab => {
+  tab.addEventListener("click", function() {
+    // remove active from all tabs
+    document.querySelectorAll(".menu-tabs li").forEach(t => t.classList.remove("active"));
+    // remove active from all content
+    document.querySelectorAll(".menu-content").forEach(c => c.classList.remove("active"));
+    
+    // add active to clicked tab + its content
+    this.classList.add("active");
+    document.getElementById(this.dataset.target).classList.add("active");
+  });
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.getElementById('scroll-down') || document.querySelector('.scroll-down');
+  if (!btn) {
+    console.warn('Scroll button not found');
+    return;
+  }
+
+  // 🔹 Use the new scrollToNext here
+  function scrollToNext() {
+    const target = document.getElementById('next-section') || document.querySelector('.story');
+    if (!target) return;
+
+    const offset = 0; // adjust if you have a sticky header
+    const start = window.pageYOffset;
+    const end = target.getBoundingClientRect().top + start - offset;
+    const distance = end - start;
+    const duration = 1200; // ms (make bigger for slower scroll)
+    let startTime = null;
+
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; // smooth easing
+    }
+
+    function animation(currentTime) {
+      if (!startTime) startTime = currentTime;
+      const time = Math.min((currentTime - startTime) / duration, 1);
+      const eased = easeInOutQuad(time);
+      window.scrollTo(0, start + distance * eased);
+
+      if (time < 1) requestAnimationFrame(animation);
+    }
+
+    requestAnimationFrame(animation);
+  }
+
+  // event listeners (unchanged)
+  btn.addEventListener('click', scrollToNext);
+  btn.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      scrollToNext();
+    }
+  });
+});
+</script>
+
+
+<!-- image and video slide logic -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const slides = document.querySelectorAll(".story-image .slide");
+  let current = 0;
+
+  function showNext() {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+
+    if (slides[current].tagName === "VIDEO") {
+      let vid = slides[current];
+      vid.currentTime = 0;
+      vid.play();
+      vid.onended = () => setTimeout(showNext, 1000); // wait 1s after video
+    } else {
+      setTimeout(showNext, 3000); // 3s per image
+    }
+  }
+
+  // start
+  if (slides[current].tagName === "VIDEO") {
+    slides[current].play();
+    slides[current].onended = () => setTimeout(showNext, 1000);
+  } else {
+    setTimeout(showNext, 3000);
+  }
+});
+</script>
+  
+</body>
+  {% endblock page_js %}
+
+</html>

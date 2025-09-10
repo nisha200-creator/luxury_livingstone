@@ -39,11 +39,24 @@
   </div>
 
   <div class="wishlist-section">
-    <h2>Wishlist</h2>
-    <div class="wishlist-item" id="wishlistContainer">
-      <!-- Wishlist items will show hereee -->
-    </div>
+  <h2>Wishlist</h2>
+  <div class="wishlist-item">
+    {% if wishlist_items %}
+      {% for item in wishlist_items %}
+        <div class="wishlist-product">
+          <a href="{% url 'productdetails' %}?product_id={{ item.product.id }}">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" />
+            <h4>{{ item.product.title }}</h4>
+            <p>{{ item.product.brand }}</p>
+            <p><strong>{{ item.product.price }}</strong></p>
+          </a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Your wishlist is empty.</p>
+    {% endif %}
   </div>
+</div>
 
 
 
@@ -54,7 +67,7 @@
 
 {% block page_js %}
   
-
+{% comment %} 
 <script>
   const staticPath = "{% static '' %}";
   const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -68,6 +81,7 @@
     }
 
     container.innerHTML = wishlist.map((item, index) => `
+    
       <div class="wishlist-product" data-index="${index}">
         <img src="${item.image}" alt="${item.title}" />
         <h4>${item.title}</h4>
@@ -86,7 +100,7 @@
   }
 
   renderWishlist();
-</script>
+</script> {% endcomment %}
 
   <script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
   <script src="{% static 'styles/bootstrap4/popper.js' %}"></script>

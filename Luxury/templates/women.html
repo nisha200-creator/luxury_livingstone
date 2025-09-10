@@ -29,6 +29,31 @@
   text-decoration: none;
 }
 
+
+/*banner photo for mobile */
+.desktop-video {
+  display: block;
+}
+.mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+  .mobile-video {
+    display: block;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .content {
+    display: none;
+  }
+}
+
 </style>
 
 
@@ -47,7 +72,12 @@
 
 	<div class="home">
   <video autoplay muted loop playsinline class="home_background_video">
-    <source src="{% static 'videos/fashion5.mp4' %}" type="video/mp4" />
+    <source src="{% static 'videos/womenfragrancebanner.mp4' %}" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay muted loop playsinline class="home_background_video mobile-video">
+    <source src="{% static 'videos/womenbannermobile.mp4' %}" type="video/mp4" />
     Your browser does not support the video tag.
   </video>
 
@@ -57,11 +87,8 @@
         <div class="home_container">
           <div class="home_content">
             <div class="content">
-                <h1 class="title">LIVINGSTONE LUXURY WOMEN</h1>
-                <div class="buttons">
-                  {% comment %} <button class="btn">SHOP NOW</button>
-                  <button class="btn secondary">EXPLORE THE CAMPAIGN</button> {% endcomment %}
-                </div>
+                <h1 class="title">Luxury Beyond Expectation</h1>
+                
               </div>
           </div>
         </div>
@@ -72,14 +99,14 @@
 <!-- category -->
 
 {% comment %} <section class="shop-category">
-    <h2>Livingstone Bags</h2>
+    <h2>KASHNAAR Bags</h2>
     <div class="category-slider" id="slider">
       <div class="category-card">
       
         <img src="{% static 'images/img1.jpeg' %}" alt="Casual Shirts" />
 		<div class="text-overlay">
             <h2>T-SHIRTS</h2>
-            <h4>LIVINGSTONE LUXURY</h4>
+            <h4>KASHNAAR LUXURY</h4>
           </div>
         
       </div>
@@ -87,7 +114,7 @@
         <img src="{% static 'images/img2.jpeg' %}" alt="Casual Shirts" />
 		<div class="text-overlay">
             <h2>CAPS</h2>
-            <h4>LIVINGSTONE LUXURY</h4>
+            <h4>KASHNAAR LUXURY</h4>
           </div>
         
       </div>
@@ -95,7 +122,7 @@
         <img src="{% static 'images/img6.jpeg' %}" alt="belt" />
 		<div class="text-overlay">
             <h2>MUGS</h2>
-            <h4>LIVINGSTONE LUXURY</h4>
+            <h4>KASHNAAR LUXURY</h4>
           </div>
         
       </div>
@@ -103,7 +130,7 @@
         <img src="{% static 'images/img4.jpeg' %}" alt="wallet" />
 		<div class="text-overlay">
             <h2>WALLET</h2>
-            <h4>LIVINGSTONE LUXURY</h4>
+            <h4>KASHNAAR LUXURY</h4>
           </div>
         
       </div>
@@ -111,7 +138,7 @@
          <img src="{% static 'images/img5.jpeg' %}" alt="beermug1" />
 		<div class="text-overlay">
             <h2>BELT</h2>
-            <h4>LIVINGSTONE LUXURY</h4>
+            <h4>KASHNAAR LUXURY</h4>
           </div>
         
       </div>
@@ -129,8 +156,8 @@
     <div class="sidebar_promo sidebar_promo_1">
       <div class="sidebar_promo_image" style="background-image: url('{% static "images/img1.jpeg" %}');"></div>
       <div class="sidebar_promo_content">
-        <h1 class="sidebar_promo_title">LIVINGSTONE WOMEN BAGS</h1>
-        <p class="sidebar_promo_subtitle">LIVINGSTONE SPRING 2025</p>
+        <h1 class="sidebar_promo_title">KASHNAAR WOMEN BAGS</h1>
+        <p class="sidebar_promo_subtitle">KASHNAAR SPRING 2025</p>
         <div class="sidebar_promo_button">
           <a href="{% url 'product_list' category='women' subcategory='bag' %}">SHOP NOW</a>
         </div>
@@ -162,7 +189,7 @@
 
  <div class="accesssories_section">
         <div class="hero-content">
-         <h1>LIVINGSTONE LUXURY</h1>
+         <h1>KASHNAAR LUXURY</h1>
          <h2>PURPLE LABEL</h2>
          <h1>SPRING 2025</h1>
          <p>
@@ -203,26 +230,21 @@
               </div>
             </a>
 
-            <a href="{% url 'product_list' category='men' subcategory='wallet' %}" class="category-link">
-            <div class="explore-item">
-              <img src="{% static 'images/walnew.png' %}" alt="" />
-              <div class="label">Wallet</div>
+            <a href="{% url 'fragrance_page' %}" class="category-link">
+             <div class="explore-item">
+               <img src="{% static 'images/fragrancewelcome.jpg' %}" alt="" />
+               <div class="label">Fregrance</div>
              </div>
             </a>
             
-           <a href="{% url 'product_list' category='women' subcategory='women_tshirt' %}" class="category-link">
+           <a href="{% url 'product_list' category='gifting' subcategory='chocolate' %}" class="category-link">
              <div class="explore-item">
-               <img src="{% static 'images/women1.avif' %}" alt="" />
-               <div class="label">Women’s t-shirt</div>
+               <img src="{% static 'images/chocolatewelcome.jpg' %}" alt="Chocolate" />
+               <div class="label">Chocolates</div>
              </div>
-            </a>
+           </a>
 
-           <a href="{% url 'product_list' category='accessories' subcategory='accessory_beer_mug' %}" class="category-link">
-              <div class="explore-item">
-                <img src="{% static 'images/beermug1.png' %}" alt="" />
-                <div class="label">Mugs</div>
-              </div>
-            </a>
+           
 
             <a href="{% url 'accessories' %}" class="explore-link">
               <div class="explore-item">
@@ -231,10 +253,10 @@
               </div>
             </a>
 
-            <a href="{% url 'kashnaar' %}" class="explore-link">
+            <a href="{% url 'candle' %}" class="explore-link">
               <div class="explore-item">
                 <img src="{% static 'images/can4.jpg' %}" alt="" />
-                <div class="label">kashnaar</div>
+                <div class="label">candle</div>
               </div>
             </a>
           </div>
